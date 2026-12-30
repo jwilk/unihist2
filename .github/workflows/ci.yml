@@ -102,7 +102,7 @@ jobs:
         os:
         - debian:12  # bookworm (Unicode 14)
         - debian:13  # trixie (Unicode 15)
-        - debian:unstable # (Unicode >= 15)
+        - debian:unstable # (Unicode >= 17)
     runs-on: ubuntu-latest
     container: ${{matrix.os}}
     steps:
