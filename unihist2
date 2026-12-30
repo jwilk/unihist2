@@ -258,6 +258,12 @@ def format_glyph(s):
         s += '\N{DOTTED CIRCLE}'
     return s
 
+def fatal(ctxt, msg):
+    prog = argparse.ArgumentParser().prog
+    msg = f'{prog}: {ctxt}: {msg}'
+    print(msg, file=sys.stderr)
+    sys.exit(1)
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.color = False
@@ -296,9 +302,7 @@ def main():
             except OSError as exc:
                 if options.traceback:
                     raise
-                msg = f'{ap.prog}: {path}: {exc.strerror}'
-                print(msg, file=sys.stderr)
-                sys.exit(1)
+                fatal(path, exc.strerror)
             with file:
                 read_file(data, file)
     for clt, count in sorted(data.items()):
