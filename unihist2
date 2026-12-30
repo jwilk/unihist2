@@ -305,7 +305,12 @@ def main():
                     raise
                 fatal(path, exc.strerror)
         with file as file:
-            read_file(data, file)
+            try:
+                read_file(data, file)
+            except UnicodeDecodeError as exc:
+                if options.traceback:
+                    raise
+                fatal(file.name, exc)
     for clt, count in sorted(data.items()):
         glyph = format_glyph(clt)
         pts = format_pts(clt)
