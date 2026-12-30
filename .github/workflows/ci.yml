@@ -118,6 +118,7 @@ jobs:
       run: |
         perlcritic $(grep -rl '/env perl$' .)
     - name: update generated code
+      if: matrix.os == 'debian:unstable'
       run: |
         cp unihist2 unihist2.orig
         private/update-gen-code
