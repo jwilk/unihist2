@@ -10,6 +10,7 @@ generate Unicode characters histogram
 
 import argparse
 import collections
+import contextlib
 import re
 import signal
 import sys
@@ -294,7 +295,7 @@ def main():
         sys.stdin.reconfigure(**open_kw)
     for path in options.paths or ['-']:
         if path == '-':
-            read_file(data, sys.stdin)
+            file = contextlib.nullcontext(sys.stdin)
         else:
             try:
                 # pylint: disable=unspecified-encoding
@@ -303,8 +304,8 @@ def main():
                 if options.traceback:
                     raise
                 fatal(path, exc.strerror)
-            with file:
-                read_file(data, file)
+        with file as file:
+            read_file(data, file)
     for clt, count in sorted(data.items()):
         glyph = format_glyph(clt)
         pts = format_pts(clt)
